@@ -1,1 +1,31 @@
-
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Unpack source.zip (if used)
+        run: if [ -f source.zip ]; then unzip -o source.zip; fi
+      - name: Install SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-28" "build-tools;34.0.0" > /dev/null || true
+          test -f "$ANDROID_HOME/platforms/android-28/android.jar"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/d8"
+      - name: Build
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimpleBTNote
+          path: SimpleBTNote.apk
+          if-no-files-found: error
