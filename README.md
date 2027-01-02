@@ -14,11 +14,20 @@ Stock Android 1.5 and 1.6 have no Bluetooth file sending. There you need a vendo
 third-party file transfer app that accepts shared files. Otherwise, copy the file from
 `SimpleBTNote/` on the SD card (it is written there when you tap Send).
 
-## Usage
+## Direct transfer (no other apps needed)
 
-1. Pair the two devices.
-2. Type a note and tap **Send via Bluetooth**, then choose Bluetooth and the new device.
-3. On the new device, open the received file with SimpleBTNote.
+The receiving device needs Android 2.0+. The sender can be Android 1.5+.
+
+1. Pair the two devices in Bluetooth settings.
+2. On the receiving device, tap **Receive**.
+3. On the sending device, tap **Send**, choose **Direct to SimpleBTNote** and pick the device.
+
+On Android 1.5/1.6 this relies on hidden system APIs, so it may not work on every ROM, and
+finding the receiver can take a little while.
+
+## Sharing as a file
+
+Choose **System share** to send a `.txt` file through another app.
 
 ## Download
 
